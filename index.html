@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Змейка</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<canvas id="game-board"></canvas>
+
+	<div class="hud">
+		<div class="score-box">
+			<span class="label">Счёт</span>
+			<span class="value" id="score">0</span>
+		</div>
+		<div class="score-box">
+			<span class="label">Рекорд</span>
+			<span class="value" id="best">0</span>
+		</div>
+	</div>
+
+	<details class="setting-menu">
+		<summary>настройки</summary>
+		<aside class="setting-panel">
+			<div class="setting-option">
+				<span>Скорость (мс)</span>
+				<input type="number" min="20" max="1000" value="120" id="speed" title="меньше — быстрее">
+			</div>
+			<div class="setting-option">
+				<span>Размер x</span>
+				<input type="number" min="8" max="60" value="21" id="width">
+			</div>
+			<div class="setting-option">
+				<span>Размер y</span>
+				<input type="number" min="8" max="60" value="21" id="height">
+			</div>
+			<div class="setting-option">
+				<span>Цвет змейки</span>
+				<input type="color" value="#55cc88" id="snake-color">
+			</div>
+			<div class="setting-option">
+				<span>Показать сетку</span>
+				<input type="checkbox" id="show-grid" checked>
+			</div>
+			<div class="setting-option">
+				<span>Сквозь стены</span>
+				<input type="checkbox" id="wrap">
+			</div>
+			<button id="restart">Перезапуск</button>
+		</aside>
+	</details>
+
+	<div class="hint">Стрелки / WASD — управление · Пробел — заново</div>
+
+	<div id="overlay" class="overlay hidden">
+		<div class="overlay-card">
+			<h1 id="overlay-title">Игра окончена</h1>
+			<p>Счёт: <span id="final-score">0</span></p>
+			<button id="again">Играть снова</button>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

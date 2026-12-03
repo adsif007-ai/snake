@@ -1,0 +1,273 @@
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: #0b0d0e;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#game-board {
+	position: fixed;
+	inset: 0;
+	display: block;
+	touch-action: none;
+}
+
+/* ---------- Счёт ---------- */
+.hud {
+	position: fixed;
+	top: 15px;
+	right: 15px;
+	z-index: 5;
+	display: flex;
+	gap: 10px;
+	pointer-events: none;
+}
+
+.score-box {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 78px;
+	padding: 6px 14px;
+	background: rgba(37, 37, 37, 0.85);
+	border: 1px solid #333;
+	border-radius: 12px;
+	color: white;
+	backdrop-filter: blur(6px);
+}
+
+.score-box .label {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	opacity: 0.55;
+}
+
+.score-box .value {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.15;
+	color: #55cc88;
+}
+
+/* ---------- Настройки ---------- */
+.setting-menu {
+	position: fixed;
+	z-index: 10;
+}
+
+.setting-menu summary {
+	position: fixed;
+	z-index: 2;
+	top: 15px;
+	left: 15px;
+	cursor: pointer;
+	font-size: 20px;
+	background: #444;
+	color: white;
+	padding: 5px 12px;
+	border-radius: 10px;
+	list-style: none;
+	user-select: none;
+}
+
+.setting-menu summary::-webkit-details-marker {
+	display: none;
+}
+
+.setting-menu summary::before {
+	content: "☰ ";
+	font-size: 16px;
+}
+
+.setting-menu[open] .setting-panel {
+	transform: translateX(0);
+}
+
+.setting-panel {
+	position: fixed;
+	z-index: 1;
+	top: 0;
+	left: 0;
+	width: 280px;
+	height: 100vh;
+	font-size: 18px;
+	padding: 60px 10px 10px;
+	background: #252525;
+	color: white;
+	transform: translateX(-100%);
+	box-shadow: 10px 0 30px rgba(0, 0, 0, 0.45);
+	overflow-y: auto;
+}
+
+.setting-option {
+	display: grid;
+	grid-template-columns: 1fr 100px;
+	align-items: center;
+	margin: 8px 0;
+	column-gap: 15px;
+}
+
+.setting-option span {
+	text-align: right;
+}
+
+.setting-option input {
+	width: 80px;
+	height: 30px;
+	margin: 0;
+	padding: 0 6px;
+	background: #333;
+	color: white;
+	border: 1px solid #666;
+	border-radius: 5px;
+	font-size: 15px;
+	outline: none;
+}
+
+.setting-option input:focus {
+	border-color: #55cc88;
+}
+
+.setting-option input[type="number"] {
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.setting-option input[type="number"]::-webkit-inner-spin-button,
+.setting-option input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.setting-option input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	accent-color: #55cc88;
+	cursor: pointer;
+}
+
+.setting-option input[type="color"] {
+	width: 80px;
+	height: 30px;
+	padding: 2px;
+	cursor: pointer;
+}
+
+/* ---------- Кнопки ---------- */
+button {
+	display: block;
+	margin-top: 20px;
+	width: 240px;
+	height: 34px;
+	background: #333;
+	color: white;
+	border: 1px solid #666;
+	border-radius: 8px;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+	background: #3d4a44;
+	border-color: #55cc88;
+}
+
+button:active {
+	transform: translateY(1px);
+}
+
+/* ---------- Подсказка ---------- */
+.hint {
+	position: fixed;
+	bottom: 14px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 5;
+	color: #ffffff;
+	opacity: 0.28;
+	font-size: 13px;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* ---------- Экран конца игры ---------- */
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(8, 10, 12, 0.72);
+	backdrop-filter: blur(4px);
+	transition: opacity 0.2s ease;
+}
+
+.overlay.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.overlay-card {
+	min-width: 260px;
+	padding: 30px 45px 34px;
+	text-align: center;
+	background: #1b1f22;
+	border: 1px solid #2c3438;
+	border-radius: 18px;
+	color: white;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.overlay-card h1 {
+	margin: 0 0 10px;
+	font-size: 26px;
+	font-weight: 600;
+}
+
+.overlay-card p {
+	margin: 0 0 8px;
+	font-size: 17px;
+	opacity: 0.7;
+}
+
+.overlay-card p span {
+	color: #55cc88;
+	font-weight: 600;
+}
+
+.overlay-card button {
+	width: 100%;
+	margin-top: 22px;
+	border-color: #55cc88;
+	background: #26443a;
+}
+
+.overlay-card button:hover {
+	background: #2f5748;
+}
+
+@media (max-width: 620px) {
+	.setting-panel {
+		width: 240px;
+		font-size: 16px;
+	}
+	.setting-panel button {
+		width: 200px;
+	}
+	.hint {
+		font-size: 11px;
+	}
+}
